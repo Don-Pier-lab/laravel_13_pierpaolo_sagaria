@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\PublicController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,6 +16,5 @@ Route::get('/servizi', [MovieController::class, 'index'])->name('movies');
 
 Route::get('/movie/detail/{id}', [MovieController::class, 'show'])->name('movie.detail');
 
-Route::get('/contatti', function () {
-    return view('contacts');
-})->name('contacts');
+Route::get('/contatti', [PublicController::class, 'contacts'])->name('contacts');
+Route::post('/contatti', [PublicController::class, 'sendMail'])->name('contacts.send');
