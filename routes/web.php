@@ -12,9 +12,10 @@ Route::get('/chi-siamo', function () {
     return view('about-us');
 })->name('aboutUs');
 
-Route::get('/servizi', [MovieController::class, 'index'])->name('movies');
-
-Route::get('/movie/detail/{id}', [MovieController::class, 'show'])->name('movie.detail');
-
 Route::get('/contatti', [PublicController::class, 'contacts'])->name('contacts');
 Route::post('/contatti', [PublicController::class, 'sendMail'])->name('contacts.send');
+
+Route::get('/movies', [MovieController::class, 'movieList'])->name('movie.list');
+Route::get('/movies/create', [MovieController::class, 'create'])->name('movie.create');
+Route::post('/movies', [MovieController::class, 'store'])->name('movie.store');
+Route::get('/movies/{id}', [MovieController::class, 'movieDetail'])->name('movie.detail');

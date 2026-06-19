@@ -25,12 +25,18 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('contacts') }}">Contatti</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('movie.list') }}">Film</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('movie.create') }}">Aggiungi film</a>
+                   </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             I nostri servizi
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('movies') }}">Tutti i nostri film</a></li>
+                            <li><a class="dropdown-item" href="{{ route('movie.list') }}">Tutti i nostri film</a></li>
                         </ul>
                     </li>
                 </ul>
