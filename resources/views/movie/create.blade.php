@@ -12,7 +12,7 @@
             </div>
         @endif
 
-        <form action="{{ route('movie.store') }}" method="POST">
+        <form action="{{ route('movie.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="mb-3">
                 <label for="title" class="form-label">Titolo</label>
@@ -30,6 +30,10 @@
                 <label for="plot" class="form-label">Trama</label>
                 <textarea name="plot" id="plot" rows="5" class="form-control">{{ old('plot') }}</textarea>
             </div>
+            <div class="mb-3">
+    <label for="image" class="form-label">Immagine</label>
+    <input type="file" name="image" id="image" class="form-control">
+</div>
             <button type="submit" class="btn btn-success">Salva film</button>
         </form>
     </div>

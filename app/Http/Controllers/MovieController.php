@@ -25,16 +25,32 @@ class MovieController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $data = $request->validate([
-            'title' => 'required|min:2|max:255',
-            'director' => 'required|min:2|max:255',
-            'year' => 'required|integer|min:1888|max:2100',
-            'plot' => 'required|min:10',
-        ]);
+{
+    $data = $request->validate([
+        'title' => ['required', 'string', 'min:2', 'max:255'],
+        'director' => ['required', 'string', 'min:2', 'max:255'],
+        'year' => ['required', 'integer', 'min:1888', 'max:2100'],
+        'plot' => ['required', 'string', 'min:10'],
+        'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+    ], [
+        'title.required' => 'Il titolo è obbligatorio.',
+        'title.min' => 'Il titolo deve avere almeno 2 caratteri.',
+        'director.required' => 'Il regista è obbligatorio.',
+        'year.required' => 'L\'anno è obbligatorio.',
+        'year.integer' => 'L\'anno deve essere un numero.',
+        'plot.required' => 'La trama è obbligatoria.',
+        'plot.min' => 'La trama deve avere almeno 10 caratteri.',
+        'image.image' => 'Il file deve essere un\'immagine.',
+        'image.mimes' => 'Formati ammessi: jpg, jpeg, png, webp.',
+        'image.max' => 'L\'immagine non può superare i 2 MB.',
+    ]);
 
-        Movie::create($data);
-
-        return redirect()->route('movie.list');
+    if ($request->hasFile('image')) {
+        $data['image'] = $request->file('image')->store('movies', 'public');
     }
+
+    Movie::create($data);
+
+    return redirect()->route('movie.list');
+}
 }

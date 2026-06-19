@@ -9,5 +9,5 @@ class Movie extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'director', 'year', 'plot'];
+    protected $fillable = ['title', 'director', 'year', 'plot', 'image'];
 }
