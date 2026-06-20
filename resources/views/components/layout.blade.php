@@ -39,6 +39,26 @@
                             <li><a class="dropdown-item" href="{{ route('movie.list') }}">Tutti i nostri film</a></li>
                         </ul>
                     </li>
+                    @guest
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('login') }}">Accedi</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('register') }}">Registrati</a>
+    </li>
+@endguest
+
+@auth
+    <li class="nav-item">
+        <span class="nav-link">Ciao, {{ auth()->user()->name }}</span>
+    </li>
+    <li class="nav-item">
+        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+            @csrf
+            <button type="submit" class="nav-link btn btn-link">Logout</button>
+        </form>
+    </li>
+@endauth
                 </ul>
             </div>
         </div>
