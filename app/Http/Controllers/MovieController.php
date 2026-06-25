@@ -53,4 +53,41 @@ class MovieController extends Controller
 
     return redirect()->route('movie.list');
 }
+public function edit($id)
+{
+    $movie = Movie::findOrFail($id);
+    return view('movie.edit', ['movie' => $movie]);
+}
+
+public function update(Request $request, $id)
+{
+    $movie = Movie::findOrFail($id);
+
+    $data = $request->validate([
+        'title' => ['required', 'string', 'min:2', 'max:255'],
+        'director' => ['required', 'string', 'min:2', 'max:255'],
+        'year' => ['required', 'integer', 'min:1888', 'max:2100'],
+        'plot' => ['required', 'string', 'min:10'],
+        'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+    ]);
+
+    if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('movies', 'public');
+        }
+
+        $data['user_id'] = auth()->id();
+
+        Movie::create($data);
+
+        return redirect()->route('movie.list');
+    
+}
+
+public function destroy($id)
+{
+    $movie = Movie::findOrFail($id);
+    $movie->delete();
+
+    return redirect()->route('movie.list');
+}
 }

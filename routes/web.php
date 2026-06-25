@@ -19,3 +19,6 @@ Route::get('/movies', [MovieController::class, 'movieList'])->name('movie.list')
 Route::get('/movies/create', [MovieController::class, 'create'])->name('movie.create')->middleware('auth');
 Route::post('/movies', [MovieController::class, 'store'])->name('movie.store')->middleware('auth');
 Route::get('/movies/{id}', [MovieController::class, 'movieDetail'])->name('movie.detail');
+Route::get('/movies/{id}/edit', [MovieController::class, 'edit'])->name('movie.edit')->middleware('auth');
+Route::put('/movies/{id}', [MovieController::class, 'update'])->name('movie.update')->middleware('auth');
+Route::delete('/movies/{id}', [MovieController::class, 'destroy'])->name('movie.destroy')->middleware('auth');

@@ -4,10 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Movie extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'director', 'year', 'plot', 'image'];
+    
+protected $fillable = ['title', 'director', 'year', 'plot', 'image', 'user_id'];
+   
+public function user()
+{
+    return $this->belongsTo(User::class);
+}
 }
