@@ -58,6 +58,9 @@
             <button type="submit" class="nav-link btn btn-link">Logout</button>
         </form>
     </li>
+    <li class="nav-item"><a class="nav-link" href="{{ route('articles.index') }}">Blog</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ route('articles.create') }}">Nuovo articolo</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ route('tags.create') }}">Nuovo tag</a></li>
 @endauth
                 </ul>
             </div>
